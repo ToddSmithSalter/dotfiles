@@ -59,8 +59,11 @@
   gud = help everyday
   upstream = !git push -u origin HEAD
 
-[includeIf "gitdir:~/Developer/teleo/"]
-  path = ~/Developer/teleo/.gitconfig_include
+# Teleo repos commit as todd@teleoinc.com, matched by remote so the folder doesn't matter
+[includeIf "hasconfig:remote.*.url:https://gitlab.com/teleo-inc/**"]
+  path = ~/.gitconfig-teleo
+[includeIf "hasconfig:remote.*.url:git@gitlab.com:teleo-inc/**"]
+  path = ~/.gitconfig-teleo
 
 [init]
 	defaultBranch = main

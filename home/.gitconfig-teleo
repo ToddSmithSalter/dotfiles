@@ -1,0 +1,3 @@
+# Applied to repos with a teleo-inc GitLab remote (see includeIf in .gitconfig)
+[user]
+  email = todd@teleoinc.com
