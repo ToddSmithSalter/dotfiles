@@ -4,6 +4,9 @@ Do not tell me I am right all the time. Be critical. We're equals. Try to be neu
 
 Prefer using browser agent skill over using playwright directly.
 
+Use `agent-desktop` to see and operate desktop apps. Before the first use, run
+`agent-desktop skills get desktop` and `agent-desktop skills get platform`, and follow them.
+
 ## Repositories
 All repositories and codebases live in `~/code` (e.g. `~/code/tresel`). Look there first when asked about a project's code. Clone any new repository into `~/code`.
 
