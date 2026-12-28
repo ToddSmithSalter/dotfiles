@@ -8,7 +8,7 @@ Use `agent-desktop` to see and operate desktop apps. Before the first use, run
 `agent-desktop skills get desktop` and `agent-desktop skills get platform`, and follow them.
 
 ## Repositories
-All repositories and codebases live in `~/code` (e.g. `~/code/tresel`). Look there first when asked about a project's code. Clone any new repository into `~/code`.
+All repositories and codebases live in `~/code` (e.g. `~/code/tresel`). Look there first when asked about a project's code. Clone or create any new project in `~/code`.
 
 ## Writing
 Prefer Canadian spelling (e.g. "colour" instead of "color").
