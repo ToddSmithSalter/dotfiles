@@ -58,12 +58,14 @@
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
       "Read(~/.claude/.credentials.json)",
+      "Read(~/.codex/config.toml)",
       "Read(**/.env)",
       "Read(**/.env.*)"
     ],
     "defaultMode": "auto"
   },
   "model": "opus",
+  "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "simplify": "user-invocable-only",
     "update-config": "user-invocable-only",
@@ -74,6 +76,7 @@
     "run": "user-invocable-only",
     "init": "user-invocable-only"
   },
+  "disableDirectMcpSkills": true,
   "hooks": {
     "SessionStart": [
       {
@@ -102,27 +105,44 @@
     "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
-    "laravel-simplifier@laravel": true,
     "agent-browser@agent-browser": true,
     "n8n-mcp-skills@n8n-mcp-skills": true,
     "swift-lsp@claude-plugins-official": true,
-    "airtable@claude-plugins-official": true,
     "php-lsp@claude-plugins-official": true,
     "laravel@laravel": true,
     "frontend-design@claude-plugins-official": true,
     "laravel-lsp@skills-dir": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "notion-workspace-plugin@notion-plugin-marketplace": true,
+    "slack@anthropic-plugin-directory": true,
+    "dropbox@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "notion-plugin-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "makenotion/claude-code-notion-plugin"
+      }
+    }
+  },
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Thinking"
+    ]
   },
   "alwaysThinkingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  }
+  "skipAutoPermissionPrompt": true,
+  "autoCompactEnabled": false
 }
