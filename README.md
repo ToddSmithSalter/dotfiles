@@ -28,10 +28,12 @@ Files here are symlinked directly into `$HOME` by `bin/install`.
 ### Package management (`config/`)
 
 - `Brewfile` - All Homebrew packages, casks, and Mac App Store apps installed via `brew bundle`
+- `Brewfile.remote` - The smaller set for a remote development Mac
 
 ### Scripts
 
 - `bin/install` - Full Mac setup script run on a new machine, symlinks everything in `home/` into `$HOME`
+- `bin/install-remote` - Sets up a Mac that is only used for development over SSH
 - `bin/install-claude-code` - Standalone script to install and configure Claude Code independently
 - `bin/link-agent-skills` - Links each skill into `~/.codex/skills`, so Codex has the same skills as Claude Code
 - `bin/install-agent-skill-sync` - Installs a launchd job that runs `bin/link-agent-skills` at login, on a change, and every 60 seconds
@@ -151,3 +153,17 @@ After going to our checklist above and making sure you backed everything up, we'
 7. Restart your computer to finalize the process
 
 Your Mac is now ready to use!
+
+### Setting up a remote development Mac
+
+For a Mac that you only reach over SSH, use `bin/install-remote` instead of `bin/install`. It installs `config/Brewfile.remote`, creates an SSH key for that machine, signs commits with that key instead of 1Password, starts Podman at login, and turns off sleep on power.
+
+Run it at the machine itself:
+
+```zsh
+xcode-select --install
+git clone https://github.com/ToddSmithSalter/dotfiles.git ~/.dotfiles
+~/.dotfiles/bin/install-remote
+```
+
+Add `--lid-closed` to keep the Mac awake with the lid closed. The script ends with the steps to do by hand.
